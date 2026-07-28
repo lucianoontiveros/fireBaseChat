@@ -11,8 +11,8 @@ const DashboardPage = () => {
   return (
     <div>
       <h1>DashboardPage</h1>
-      <p>Welcome: {user?.displayName}</p>
-      <p>Email: {user?.email}</p>
+      <p>Welcome: {user?.displayName || "Guest"}</p>
+      <p>Email: {user?.email || "Not Provider"}</p>
       <button onClick={handleLogOut}> Sign Out </button>
     </div>
   );
