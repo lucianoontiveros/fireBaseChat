@@ -1,0 +1,151 @@
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  type AuthError,
+} from "firebase/auth";
+import { useState } from "react";
+import { useAuth } from "reactfire";
+
+interface AuthActionResponse {
+  success: boolean;
+  error: AuthError | null;
+}
+
+export const useAuthAction = () => {
+  const [loading, setLoading] = useState(false);
+  const auth = useAuth();
+  /*
+  const login = async (data: {
+    email: string;
+    password: string;
+  }): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      await signInWithEmailAndPassword(auth, data.email, data.password);
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const register = async (data: {
+    email: string;
+    password: string;
+  }): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loginWithGoogle = async (): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const logout = async (): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      await signOut(auth);
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+*/
+
+  const executeAuthAction = async (
+    action: () => Promise<unknown>
+  ): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      await action();
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const login = (data: { email: string; password: string }) =>
+    executeAuthAction(() =>
+      signInWithEmailAndPassword(auth, data.email, data.password)
+    );
+
+  const register = (data: { email: string; password: string }) =>
+    executeAuthAction(() =>
+      createUserWithEmailAndPassword(auth, data.email, data.password)
+    );
+  const loginWithGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    return executeAuthAction(() => signInWithPopup(auth, provider));
+  };
+
+  const logout = () => executeAuthAction(() => signOut(auth));
+
+  return {
+    loading,
+    login,
+    register,
+    loginWithGoogle,
+    logout,
+  };
+};

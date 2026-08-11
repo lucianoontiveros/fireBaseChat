@@ -1,19 +1,35 @@
-import { useAuth, useUser } from "reactfire";
+import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
+import { useAuthAction } from "@/hook/use.auth.action";
+import { useUser } from "reactfire";
 
 const DashboardPage = () => {
-  const auth = useAuth();
   const { data: user } = useUser();
-  console.log(user);
+  const { logout } = useAuthAction();
 
-  const handleLogOut = () => {
-    return auth.signOut();
+  const handleLogOut = async () => {
+    const result = await logout();
+    if (result.success) {
+      toast.add({ type: "info", description: "LogOut successFul" });
+    } else {
+      toast.add({
+        type: "warning",
+        description: `LogOut faile: ${result.error}`,
+      });
+    }
   };
   return (
-    <div>
+    <div className="container mx-auto p-4">
       <h1>DashboardPage</h1>
       <p>Welcome: {user?.displayName || "Guest"}</p>
       <p>Email: {user?.email || "Not Provider"}</p>
-      <button onClick={handleLogOut}> Sign Out </button>
+      <Button
+        variant="destructive"
+        onClick={handleLogOut}
+      >
+        {" "}
+        Sign Out{" "}
+      </Button>
     </div>
   );
 };

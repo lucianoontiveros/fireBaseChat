@@ -5,6 +5,7 @@ import { FirebaseAppProvider } from "reactfire";
 import { firebaseConfig } from "./config/firebase.ts";
 import FiraBaseServices from "./config/firebase-services.tsx";
 import { BrowserRouter } from "react-router";
+import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

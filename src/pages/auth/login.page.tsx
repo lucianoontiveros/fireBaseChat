@@ -1,22 +1,32 @@
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { useAuth } from "reactfire";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useAuthAction } from "@/hook/use.auth.action";
+import CardFooterAuth from "@/layouts/card_footer_auth";
 
 const LoginPage = () => {
-  const auth = useAuth();
-  const handleClickGoogle = async () => {
-    try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      console.log("User signed in successfully");
-    } catch (error) {
-      console.log("Error signing in with Google:", error);
-    }
-  };
+  const { loading } = useAuthAction();
   return (
-    <div>
-      <h1>LoginPage</h1>
-      <button onClick={handleClickGoogle}> Sign in Google</button>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Login</CardTitle>
+        <CardDescription>
+          {" "}
+          Login to you account using email and password or with Google.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>...</p>
+      </CardContent>
+      <CardFooterAuth
+        type="login"
+        loading={loading}
+      />
+    </Card>
   );
 };
 
