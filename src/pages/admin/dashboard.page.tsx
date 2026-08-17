@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@/components/ui/toast-manager";
 import { useAuthAction } from "@/hook/use.auth.action";
 import { useUser } from "reactfire";
 

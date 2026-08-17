@@ -1,18 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { CardFooter } from "@/components/ui/card";
-import { toast } from "@/components/ui/toast";
-import { useAuthAction } from "@/hook/use.auth.action";
+import { toast } from "@/components/ui/toast-manager";
+import { type AuthActionResponse } from "@/hook/use.auth.action";
 import { Mail } from "lucide-react";
 import { Link } from "react-router";
 
 interface Props {
   type: "login" | "register";
   loading: boolean;
+  loginWithGoogle: () => Promise<AuthActionResponse>;
 }
 
-const CardFooterAuth = ({ type, loading }: Props) => {
-  const { loginWithGoogle } = useAuthAction();
-
+const CardFooterAuth = ({ type, loading, loginWithGoogle }: Props) => {
   const isLogin = type === "login";
 
   const handleLoginWithGoogle = async () => {
@@ -26,9 +25,11 @@ const CardFooterAuth = ({ type, loading }: Props) => {
       });
     }
   };
+
   return (
     <CardFooter className="flex flex-col items-center gap-4">
       <Button
+        type="button"
         className="w-full "
         onClick={handleLoginWithGoogle}
         disabled={loading}

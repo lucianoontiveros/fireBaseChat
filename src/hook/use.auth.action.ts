@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import { useAuth } from "reactfire";
 
-interface AuthActionResponse {
+export interface AuthActionResponse {
   success: boolean;
   error: AuthError | null;
 }
@@ -17,7 +17,55 @@ interface AuthActionResponse {
 export const useAuthAction = () => {
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
-  /*
+ 
+  const executeAuthAction = async (
+    action: () => Promise<unknown>
+  ): Promise<AuthActionResponse> => {
+    setLoading(true);
+    try {
+      await action();
+      return {
+        success: true,
+        error: null,
+      };
+    } catch (error) {
+      const authError = error as AuthError;
+
+      return {
+        success: false,
+        error: authError,
+      };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const login = (data: { email: string; password: string }) =>
+    executeAuthAction(() =>
+      signInWithEmailAndPassword(auth, data.email, data.password)
+    );
+
+  const register = (data: { email: string; password: string }) =>
+    executeAuthAction(() =>
+      createUserWithEmailAndPassword(auth, data.email, data.password)
+    );
+  const loginWithGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    return executeAuthAction(() => signInWithPopup(auth, provider));
+  };
+
+  const logout = () => executeAuthAction(() => signOut(auth));
+
+  return {
+    loading,
+    login,
+    register,
+    loginWithGoogle,
+    logout,
+  };
+};
+
+ /*
   const login = async (data: {
     email: string;
     password: string;
@@ -102,50 +150,3 @@ export const useAuthAction = () => {
     }
   };
 */
-
-  const executeAuthAction = async (
-    action: () => Promise<unknown>
-  ): Promise<AuthActionResponse> => {
-    setLoading(true);
-    try {
-      await action();
-      return {
-        success: true,
-        error: null,
-      };
-    } catch (error) {
-      const authError = error as AuthError;
-
-      return {
-        success: false,
-        error: authError,
-      };
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const login = (data: { email: string; password: string }) =>
-    executeAuthAction(() =>
-      signInWithEmailAndPassword(auth, data.email, data.password)
-    );
-
-  const register = (data: { email: string; password: string }) =>
-    executeAuthAction(() =>
-      createUserWithEmailAndPassword(auth, data.email, data.password)
-    );
-  const loginWithGoogle = () => {
-    const provider = new GoogleAuthProvider();
-    return executeAuthAction(() => signInWithPopup(auth, provider));
-  };
-
-  const logout = () => executeAuthAction(() => signOut(auth));
-
-  return {
-    loading,
-    login,
-    register,
-    loginWithGoogle,
-    logout,
-  };
-};
