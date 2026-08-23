@@ -31,14 +31,17 @@ const RegisterPage = () => {
     resolver: zodResolver(RegisterZodSchema),
     defaultValues: {
       email: "",
-      password: "",
       displayName: "",
-      confirmPassword: "",
+      // Si dejamos estas dos opciones por defecto con un valor vacio,
+      // Al precionar el boton submit sin cargar valores previos
+      // Se marca solo el  password en rojo y el confirmPassword no, porque al estar vacio coinciden los valores.
+      // la solucion es no pasarle valores por defecto
+      //  password: "",
+      //  confirmPassword: "",
     },
   });
 
   const onSubmit = async (data: registerZodSchemaType) => {
-    console.log("FORMULARIO VÁLIDO:");
     const response = await register(data);
 
     if (response.error) {

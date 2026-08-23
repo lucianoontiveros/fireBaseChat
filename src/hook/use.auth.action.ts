@@ -4,10 +4,11 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
   type AuthError,
 } from "firebase/auth";
 import { useState } from "react";
-import { useAuth } from "reactfire";
+import { useAuth, useUser } from "reactfire";
 
 export interface AuthActionResponse {
   success: boolean;
@@ -17,7 +18,8 @@ export interface AuthActionResponse {
 export const useAuthAction = () => {
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
- 
+  const { data: user } = useUser();
+
   const executeAuthAction = async (
     action: () => Promise<unknown>
   ): Promise<AuthActionResponse> => {
@@ -45,16 +47,47 @@ export const useAuthAction = () => {
       signInWithEmailAndPassword(auth, data.email, data.password)
     );
 
-  const register = (data: { email: string; password: string }) =>
-    executeAuthAction(() =>
-      createUserWithEmailAndPassword(auth, data.email, data.password)
-    );
+  const register = (data: {
+    email: string;
+    password: string;
+    displayName: string;
+  }) =>
+    executeAuthAction(async () => {
+      const currentUser = await createUserWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      );
+
+      if (currentUser.user) {
+        await updateProfile(currentUser.user, {
+          displayName: data.displayName,
+        });
+
+        await currentUser.user.reload();
+      }
+    });
+
   const loginWithGoogle = () => {
     const provider = new GoogleAuthProvider();
     return executeAuthAction(() => signInWithPopup(auth, provider));
   };
-
   const logout = () => executeAuthAction(() => signOut(auth));
+
+  const updateUserProfile = (data: {
+    displayName: string;
+    photoURL?: string;
+  }) => {
+    return executeAuthAction(async () => {
+      if (!user) {
+        throw new Error("user is not authenticated");
+      }
+      await updateProfile(user, {
+        displayName: data.displayName || user.displayName,
+        photoURL: data.photoURL || user.photoURL,
+      });
+    });
+  };
 
   return {
     loading,
@@ -62,10 +95,11 @@ export const useAuthAction = () => {
     register,
     loginWithGoogle,
     logout,
+    updateUserProfile,
   };
 };
 
- /*
+/*
   const login = async (data: {
     email: string;
     password: string;

@@ -1,3 +1,4 @@
+import Navbar_admin from "@/components/auth/navbar_admin";
 import { Navigate, Outlet } from "react-router";
 import { useSigninCheck } from "reactfire";
 
@@ -18,7 +19,12 @@ const AdminLayout = () => {
       />
     );
 
-  return <Outlet />;
+  return (
+    <>
+      <Navbar_admin />
+      <Outlet />
+    </>
+  );
 };
 
 export default AdminLayout;
