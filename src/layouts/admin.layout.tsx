@@ -1,6 +1,8 @@
-import Navbar_admin from "@/components/auth/navbar_admin";
-import { Navigate, Outlet } from "react-router";
+import { Navigate } from "react-router";
 import { useSigninCheck } from "reactfire";
+import AuthenticatedLayout from "./authenticated.layout";
+import { Suspense } from "react";
+import LoadingPage from "@/pages/public/loading.page";
 
 const AdminLayout = () => {
   const { status, data: signInCheckResult, hasEmitted } = useSigninCheck();
@@ -20,10 +22,9 @@ const AdminLayout = () => {
     );
 
   return (
-    <>
-      <Navbar_admin />
-      <Outlet />
-    </>
+    <Suspense fallback={<LoadingPage />}>
+      <AuthenticatedLayout />
+    </Suspense>
   );
 };
 
