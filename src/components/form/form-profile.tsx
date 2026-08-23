@@ -27,7 +27,7 @@ const FormProfile = () => {
     resolver: zodResolver(profileZodSchema),
     defaultValues: {
       displayName: user?.displayName ?? "",
-      email: user?.email ?? "",
+   
       photoURL: user?.photoURL ?? "",
     },
   });
@@ -47,7 +47,6 @@ const FormProfile = () => {
 
     form.reset({
       displayName: user.displayName ?? "",
-      email: user.email ?? "",
       photoURL: user.photoURL ?? "",
     });
   }, [user, form]);
@@ -123,35 +122,7 @@ const FormProfile = () => {
           )}
         />
 
-        {/* ====================================================
-            EMAIL
-            ==================================================== */}
-
-        <Controller
-          name="email"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="email">Correo electrónico</FieldLabel>
-
-              <Input
-                {...field}
-                id="email"
-                type="email"
-                aria-invalid={fieldState.invalid}
-                placeholder="correo@ejemplo.com"
-                autoComplete="email"
-              />
-
-              <FieldDescription>
-                Este correo está asociado a tu cuenta de Firebase
-                Authentication.
-              </FieldDescription>
-
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+       
 
         {/* ====================================================
             FOTO URL
