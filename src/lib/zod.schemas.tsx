@@ -29,6 +29,20 @@ export const profileZodSchema = z.object({
   photoURL: z.url("La URL de la imagen no es válida").or(z.literal("")),
 });
 
+export const taskZodSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(1, "El título es obligatorio")
+    .max(100, "El título no puede superar los 100 caracteres"),
+
+  description: z
+    .string()
+    .trim()
+    .max(500, "La descripción no puede superar los 500 caracteres"),
+});
+
 export type LoginZodSchemaType = z.infer<typeof loginZodSchema>;
 export type registerZodSchemaType = z.infer<typeof RegisterZodSchema>;
 export type profileZodSchemaType = z.infer<typeof profileZodSchema>;
+export type taskZodSchemaType = z.infer<typeof taskZodSchema>;

@@ -35,7 +35,6 @@ const LoginPage = () => {
   });
 
   const onSubmit = async (data: LoginZodSchemaType) => {
-    console.log("FORMULARIO VÁLIDO:");
     const response = await login(data);
     if (!response.success) {
       const errorCode = response.error?.code;

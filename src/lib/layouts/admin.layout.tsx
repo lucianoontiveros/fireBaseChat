@@ -9,7 +9,7 @@ const AdminLayout = () => {
 
   // Mostrar loading mientras verificamos el estado de autetificación
   if (status === "loading" || !hasEmitted) {
-    return <div>Loading</div>;
+    return <LoadingPage />;
   }
 
   // Redirigir a login si no está autenticado

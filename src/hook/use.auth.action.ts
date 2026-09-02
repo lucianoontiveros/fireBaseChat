@@ -9,6 +9,7 @@ import {
 } from "firebase/auth";
 import { useState } from "react";
 import { useAuth, useUser } from "reactfire";
+import { useUserAction } from "./use-user-actions";
 
 export interface AuthActionResponse {
   success: boolean;
@@ -19,6 +20,8 @@ export const useAuthAction = () => {
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
   const { data: user } = useUser();
+
+  const { createOrUpdateUser } = useUserAction();
 
   const executeAuthAction = async (
     action: () => Promise<unknown>
@@ -43,9 +46,9 @@ export const useAuthAction = () => {
   };
 
   const login = (data: { email: string; password: string }) =>
-    executeAuthAction(() =>
-      signInWithEmailAndPassword(auth, data.email, data.password)
-    );
+    executeAuthAction(async () => {
+      await signInWithEmailAndPassword(auth, data.email, data.password);
+    });
 
   const register = (data: {
     email: string;
@@ -64,14 +67,19 @@ export const useAuthAction = () => {
           displayName: data.displayName,
         });
 
+        await createOrUpdateUser(currentUser.user);
         await currentUser.user.reload();
       }
     });
 
   const loginWithGoogle = () => {
     const provider = new GoogleAuthProvider();
-    return executeAuthAction(() => signInWithPopup(auth, provider));
+    return executeAuthAction(async () => {
+      const data = await signInWithPopup(auth, provider);
+      await createOrUpdateUser(data.user);
+    });
   };
+
   const logout = () => executeAuthAction(() => signOut(auth));
 
   const updateUserProfile = (data: {
@@ -86,6 +94,7 @@ export const useAuthAction = () => {
         displayName: data.displayName || user.displayName,
         photoURL: data.photoURL || user.photoURL,
       });
+      await createOrUpdateUser(user);
     });
   };
 

@@ -8,7 +8,7 @@ interface LoadingProps {
 
 const LoadingPage = ({
   text = "Cargando...",
-  fullScreen = false,
+  fullScreen = true,
 }: LoadingProps) => {
   return (
     <div

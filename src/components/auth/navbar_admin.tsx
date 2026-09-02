@@ -5,6 +5,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import {
+  ClipboardList,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -24,6 +25,11 @@ const navigation = [
     name: "Dashboard",
     href: "/admin",
     icon: LayoutDashboard,
+  },
+  {
+    name: "Tasks",
+    href: "/admin/tasks",
+    icon: ClipboardList,
   },
   {
     name: "Messages",
