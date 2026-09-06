@@ -9,7 +9,7 @@ import {
 } from "firebase/auth";
 import { useState } from "react";
 import { useAuth, useUser } from "reactfire";
-import { useUserAction } from "./use-user-actions";
+import { useUserAction } from "./use.user.actions";
 
 export interface AuthActionResponse {
   success: boolean;

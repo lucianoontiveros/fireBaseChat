@@ -42,7 +42,17 @@ export const taskZodSchema = z.object({
     .max(500, "La descripción no puede superar los 500 caracteres"),
 });
 
+export const messageZodSchema = z.object({
+  text: z.string().trim().min(1, "El mensaje no puede estar vacío"),
+});
+
+export const emailFriendZodSchema = z.object({
+  email: z.email("Invalid email address"),
+});
+
 export type LoginZodSchemaType = z.infer<typeof loginZodSchema>;
 export type registerZodSchemaType = z.infer<typeof RegisterZodSchema>;
 export type profileZodSchemaType = z.infer<typeof profileZodSchema>;
 export type taskZodSchemaType = z.infer<typeof taskZodSchema>;
+export type messageZodSchemaType = z.infer<typeof messageZodSchema>;
+export type emailFriendZodSchemaType = z.infer<typeof emailFriendZodSchema>;

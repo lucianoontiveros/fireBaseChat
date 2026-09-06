@@ -1,6 +1,6 @@
 import FormTask from "@/components/form/form-task";
-import { Suspense, useState } from "react";
-import LoadingPage from "../public/loading.page";
+import { useState } from "react";
+
 import ListTasks from "@/components/tasks/list-tasks";
 
 import {
@@ -121,9 +121,7 @@ const TasksPage = () => {
             </CardHeader>
 
             <CardContent>
-              <Suspense fallback={<LoadingPage />}>
-                <ListTasks />
-              </Suspense>
+              <ListTasks />
             </CardContent>
           </Card>
         </section>
